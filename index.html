@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThankYou Wall — 99 Projects, One Wall of Thanks | Project #99</title>
+<meta name="description" content="Project #99 on the road to 100: a corkboard gratitude wall. Read the thank-you notes behind 99 live projects, pin your own note, heart the ones that land, and share any note by link. Notes you pin stay in your browser.">
+<meta property="og:title" content="ThankYou Wall — Project #99">
+<meta property="og:description" content="Ninety-nine projects in, one wall of thanks. Pin a note, heart a note, share a note.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='46' rx='4' fill='%23ffd166' transform='rotate(-4 32 32)'/%3E%3Ccircle cx='32' cy='14' r='6' fill='%23c73e2e'/%3E%3Cpath d='M18 34c5-7 11-7 14-1 3-6 9-6 14 1-4 8-10 12-14 14-4-2-10-6-14-14z' fill='%235a2d16'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="ThankYou Wall home"><span class="brand-pin" aria-hidden="true"></span>ThankYou&nbsp;Wall</a>
+  <nav aria-label="Sections">
+    <a href="#wall">The wall</a><a href="#pin">Pin a note</a><a href="#how">How it works</a>
+  </nav>
+  <span class="badge">#99 / 100</span>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Project #99 · the road to 100 · one to go</p>
+      <h1>Ninety-nine projects in.<br><em>One wall of thanks.</em></h1>
+      <p class="lede">Every live link on this run had help behind it — people who opened links on their phones, tools that never asked for a rupee, and small moments that kept the streak alive. This corkboard is where those thank-yous live. Read a few, heart the ones that land, and pin your own.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#pin">📌 Pin your note</a>
+        <button class="btn btn-ghost" id="spotlightBtn" type="button">🎲 Read me a random note</button>
+      </div>
+      <dl class="stats" aria-label="Wall statistics">
+        <div><dt>Notes on the wall</dt><dd id="statNotes">–</dd></div>
+        <div><dt>Hearts given</dt><dd id="statHearts">–</dd></div>
+        <div><dt>Your notes pinned</dt><dd id="statMine">–</dd></div>
+        <div><dt>Projects to Century</dt><dd>1</dd></div>
+      </dl>
+    </div>
+    <div class="hero-notes" aria-hidden="true">
+      <div class="mini-note mn-a"><span class="tape"></span><p>“ho gaya kya bhai” —<br>the check-in that<br>kept every build honest.</p><small>— to the daily check-ins</small></div>
+      <div class="mini-note mn-b"><span class="tape"></span><p>Thank you, phone screen.<br>You found every bug<br>desktop QA missed.</p><small>— to the real acceptance test</small></div>
+      <div class="mini-note mn-c"><span class="tape"></span><p>One more build.<br>Then we celebrate<br>properly. 🎉</p><small>— to Century, #100</small></div>
+    </div>
+  </section>
+
+  <section class="wall-section" id="wall">
+    <div class="section-head">
+      <h2>The wall</h2>
+      <p>Seeded with notes from the road to 100. Yours join them — saved only in this browser, never uploaded.</p>
+    </div>
+    <div class="controls">
+      <div class="chips" role="group" aria-label="Filter notes by category" id="chips">
+        <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All notes</button>
+        <button type="button" class="chip" data-filter="people" aria-pressed="false">🙏 People</button>
+        <button type="button" class="chip" data-filter="tools" aria-pressed="false">🛠 Tools</button>
+        <button type="button" class="chip" data-filter="moments" aria-pressed="false">✨ Moments</button>
+        <button type="button" class="chip" data-filter="future" aria-pressed="false">🚀 Future</button>
+        <button type="button" class="chip" data-filter="mine" aria-pressed="false">📌 Mine</button>
+      </div>
+      <label class="search">Search the wall
+        <input id="search" type="search" placeholder="try: phone, GSAP, Century…" autocomplete="off">
+      </label>
+    </div>
+    <p class="showing" id="showing" aria-live="polite"></p>
+    <div class="corkboard">
+      <div class="board-frame">
+        <div class="wall-grid" id="wallGrid"></div>
+        <div class="empty" id="empty" hidden>
+          <p class="empty-big">This corner of the board is bare.</p>
+          <p>No notes match that filter yet — clear the search, or be the first to pin one here.</p>
+          <button class="btn btn-dark" id="clearFilters" type="button">Show every note</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pin-section" id="pin">
+    <div class="section-head">
+      <h2>Pin your note</h2>
+      <p>Who or what are you thankful for? Keep it short — a sticky note, not an essay. It pins to the wall above and stays in your browser.</p>
+    </div>
+    <div class="pin-layout">
+      <form class="pin-form" id="pinForm" novalidate>
+        <label>Thanking…
+          <input id="fTo" type="text" maxlength="48" placeholder="e.g. my mentor, chai, Stack Overflow" required>
+        </label>
+        <label>Your note <span class="count" id="charCount">0 / 160</span>
+          <textarea id="fMsg" rows="4" maxlength="160" placeholder="Say it like you'd write it on a sticky note…" required></textarea>
+        </label>
+        <div class="form-row">
+          <label>Category
+            <select id="fCat">
+              <option value="people">🙏 People</option>
+              <option value="tools">🛠 Tools</option>
+              <option value="moments">✨ Moments</option>
+              <option value="future">🚀 Future</option>
+            </select>
+          </label>
+          <label>Sign it (optional)
+            <input id="fFrom" type="text" maxlength="32" placeholder="— your name">
+          </label>
+        </div>
+        <fieldset class="papers">
+          <legend>Paper colour</legend>
+          <div class="swatches" id="swatches"></div>
+        </fieldset>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button class="btn btn-dark btn-big" type="submit">📌 Pin it to the wall</button>
+        <p class="fineprint">Stored in your browser's local storage only. Nothing is uploaded, no account, no tracking.</p>
+      </form>
+      <div class="preview-wrap">
+        <p class="preview-label">Live preview</p>
+        <div class="note preview-note paper-butter" id="preview">
+          <span class="tape" aria-hidden="true"></span>
+          <p class="note-to" id="pTo">To: someone wonderful</p>
+          <p class="note-msg" id="pMsg">Your words will appear here as you type — exactly as they'll sit on the board.</p>
+          <p class="note-from" id="pFrom">— you</p>
+        </div>
+        <div class="wall-actions">
+          <button class="btn btn-ghost" id="copyWall" type="button">📋 Copy wall summary</button>
+          <button class="btn btn-ghost" id="printWall" type="button">🖨 Print the wall</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="section-head"><h2>How this wall works</h2></div>
+    <div class="how-grid">
+      <article><h3>🙏 Seeded from the road</h3><p>The first notes thank the real cast of the 17–30 December run: phone testers, free tools, reference reels, and the one build still to come.</p></article>
+      <article><h3>📌 Yours stays yours</h3><p>Notes you pin and hearts you give live in local storage on this device. Refresh and they're still pinned; clear site data and the board resets.</p></article>
+      <article><h3>🔗 Every note is shareable</h3><p>Tap “Share” on any note to copy a link that opens this wall with that note spotlit — the note travels inside the link itself, no server involved.</p></article>
+      <article><h3>🎉 One build from Century</h3><p>This is #99 of 100. The next build, Century, closes the run — this wall is the pause for gratitude right before the confetti.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>ThankYou Wall · project #99 of the road to 100 · built by Siddhesh Mahadik · <a href="https://siddhesh3586.github.io/">all live projects →</a></p>
+  <p class="fineprint">Seeded notes are written for this finale; visitor notes never leave their own browser.</p>
+</footer>
+
+<div class="spotlight" id="spotlight" hidden role="dialog" aria-modal="true" aria-labelledby="spotTitle">
+  <div class="spot-card">
+    <button class="spot-close" id="spotClose" type="button" aria-label="Close spotlight">✕</button>
+    <p class="spot-kicker" id="spotTitle">From the wall</p>
+    <div id="spotBody"></div>
+    <div class="spot-actions">
+      <button class="btn btn-dark" id="spotAnother" type="button">🎲 Another one</button>
+      <button class="btn btn-ghost" id="spotShare" type="button">🔗 Copy share link</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="gsap-enhance.js" defer></script>
+</body>
+</html>
